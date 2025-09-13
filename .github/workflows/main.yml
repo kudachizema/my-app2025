@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const HandballCompanionApp());
+}
+
+class HandballCompanionApp extends StatelessWidget {
+  const HandballCompanionApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Handball Companion',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Handball Companion'),
+      ),
+      body: ListView(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.school),
+            title: const Text("Teacher Database"),
+            subtitle: const Text("Register & manage teachers"),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const TeacherPage()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.sports_handball),
+            title: const Text("Drills & Session Plans"),
+            subtitle: const Text("Upload and browse training material"),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const DrillsPage()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.analytics),
+            title: const Text("Match Analysis"),
+            subtitle: const Text("Track goals, saves, assists, turnovers"),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const StatsPage()),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class TeacherPage extends StatelessWidget {
+  const TeacherPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Teacher Database")),
+      body: const Center(
+        child: Text("Here you can add/manage teachers"),
+      ),
+    );
+  }
+}
+
+class DrillsPage extends StatelessWidget {
+  const DrillsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Drills & Session Plans")),
+      body: const Center(
+        child: Text("Upload or browse drills here"),
+      ),
+    );
+  }
+}
+
+class StatsPage extends StatelessWidget {
+  const StatsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Match Analysis")),
+      body: const Center(
+        child: Text("Track goals, assists, turnovers, and saves here"),
+      ),
+    );
+  }
+}
